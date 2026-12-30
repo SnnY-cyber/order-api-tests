@@ -1,6 +1,6 @@
 # Order API tests
 
-I'm testing a small order API, first by hand, then with pytest and SQL. The API was made for practice and has bugs in it on purpose. The ones I found by hand are in [notes.md](notes.md). Automated tests come next.
+I'm testing a small order API, first by hand, then with pytest and SQL. The API was made for practice and has bugs in it on purpose. The ones I found by hand are in [notes.md](notes.md). Each of them now has a pytest test. SQL checks come next.
 
 ## Start the API
 
@@ -18,6 +18,17 @@ python app.py --reset
 | `POST /orders` | Create an order and return `201` |
 | `GET /orders` | List your own orders |
 | `GET /orders/{id}` | Show one of your own orders |
+
+## Run the tests
+
+Keep the API running and open a second terminal in the same folder:
+
+```bash
+python -m pip install pytest requests
+python -m pytest test_orders.py
+```
+
+Expected result: 2 passed, 4 failed. Each failing test catches one of the bugs in notes.md, and it stays red until that bug is fixed.
 
 ## Rules
 

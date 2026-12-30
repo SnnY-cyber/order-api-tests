@@ -1,4 +1,4 @@
-\## Bug 1: Eksi miktarla sipariş verilebiliyor
+## Bug 1: Eksi miktarla sipariş verilebiliyor
 
 
 

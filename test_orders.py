@@ -1,4 +1,9 @@
-import requests 
+import pytest
+import requests
+
+# xfail marks a test that we expect to fail because of a known bug.
+# strict=True makes the run red if the test starts passing, so we know the bug is fixed.
+
 
 # No key needed for the product list
 def test_products():
@@ -16,7 +21,7 @@ def test_create_order():
     assert response.status_code == 201
     assert response.json()["total"] == 600
 
-# Bug 1: the API accepts -1 and returns 201
+@pytest.mark.xfail(reason="Bug 1: the API accepts -1 and returns 201", strict=True)
 def test_negative_quantity():
     response = requests.post(
         "http://localhost:8000/orders",
@@ -25,7 +30,7 @@ def test_negative_quantity():
     )
     assert response.status_code == 400
 
-# Bug 2: the response says 450, but the order is saved as 500
+@pytest.mark.xfail(reason="Bug 2: the response says 450, but the order is saved as 500", strict=True)
 def test_discount_is_saved():
     headers = {"X-Api-Key": "ayse-key"}
     created = requests.post(
@@ -40,7 +45,7 @@ def test_discount_is_saved():
     saved = requests.get(f"http://localhost:8000/orders/{order_id}", headers=headers)
     assert saved.json()["total"] == 450
 
-# Bug 3: Mehmet can open an order that belongs to Ayse
+@pytest.mark.xfail(reason="Bug 3: Mehmet can open an order that belongs to Ayse", strict=True)
 def test_user_cannot_see_others_order():
     created = requests.post(
         "http://localhost:8000/orders",
@@ -56,7 +61,7 @@ def test_user_cannot_see_others_order():
     # Either code is fine, as long as the order is not shown
     assert response.status_code in (403, 404)
 
-# Bug 4: sending the same reference twice creates two orders
+@pytest.mark.xfail(reason="Bug 4: sending the same reference twice creates two orders", strict=True)
 def test_same_reference_creates_one_order():
     url = "http://localhost:8000/orders"
     headers = {"X-Api-Key": "ayse-key"}

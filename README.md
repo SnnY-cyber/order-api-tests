@@ -25,10 +25,12 @@ Keep the API running and open a second terminal in the same folder:
 
 ```bash
 python -m pip install pytest requests
-python -m pytest
+python -m pytest -rx
 ```
 
-Expected result: 2 passed, 5 failed. The failing tests catch the 4 bugs in notes.md and stay red until those bugs are fixed. Bug 2 has two tests: one through the API and one in the database. The GitHub Actions run is red for the same reason.
+Expected result: 2 passed, 5 xfailed. `xfail` means the test is expected to fail because of a known bug, and `-rx` lists the reason for each one. These tests cover the 4 bugs in notes.md. Bug 2 has two tests: one through the API and one in the database.
+
+A green run does not mean the API has no bugs. When a bug is fixed, its test starts passing and the run turns red until the `xfail` mark is removed.
 
 ## Rules
 

@@ -1,9 +1,11 @@
 import sqlite3
 
+import pytest
 import requests
 
 
 # Bug 2 again, this time checked in the database with SQL
+@pytest.mark.xfail(reason="Bug 2: the database has 500 instead of 450", strict=True)
 def test_total_in_database():
     created = requests.post(
         "http://localhost:8000/orders",

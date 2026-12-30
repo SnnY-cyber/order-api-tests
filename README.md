@@ -1,6 +1,6 @@
 # Order API tests
 
-I'm testing a small order API and checking its database with SQL. The API was made for practice and has bugs in it on purpose. The ones I found by hand are in [notes.md](notes.md). Automated tests come next.
+I'm testing a small order API, first by hand, then with pytest and SQL. The API was made for practice and has bugs in it on purpose. The ones I found by hand are in [notes.md](notes.md). Automated tests come next.
 
 ## Start the API
 

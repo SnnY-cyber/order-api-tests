@@ -1,6 +1,6 @@
 # Order API tests
 
-I'm testing a small order API, first by hand, then with pytest and SQL. The API was made for practice and has bugs in it on purpose. The ones I found by hand are in [notes.md](notes.md). Each of them now has a pytest test. SQL checks come next.
+I'm testing a small order API, first by hand, then with pytest and SQL. The API was made for practice and has bugs in it on purpose. The ones I found by hand are in [notes.md](notes.md). Each of them now has a pytest test, and an SQL check compares the total in the API response with the one saved in the database. GitHub Actions runs all the tests on every push.
 
 ## Start the API
 
@@ -25,10 +25,10 @@ Keep the API running and open a second terminal in the same folder:
 
 ```bash
 python -m pip install pytest requests
-python -m pytest test_orders.py
+python -m pytest
 ```
 
-Expected result: 2 passed, 4 failed. Each failing test catches one of the bugs in notes.md, and it stays red until that bug is fixed.
+Expected result: 2 passed, 5 failed. The failing tests catch the 4 bugs in notes.md and stay red until those bugs are fixed. Bug 2 has two tests: one through the API and one in the database. The GitHub Actions run is red for the same reason.
 
 ## Rules
 

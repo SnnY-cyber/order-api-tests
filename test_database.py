@@ -3,6 +3,7 @@ import sqlite3
 import requests
 
 
+# Bug 2 again, this time checked in the database with SQL
 def test_total_in_database():
     created = requests.post(
         "http://localhost:8000/orders",
@@ -11,8 +12,10 @@ def test_total_in_database():
     )
     order = created.json()
 
+    # shop.db is the file the API saves to, so run pytest from this folder
     db = sqlite3.connect("shop.db")
     row = db.execute("SELECT total FROM orders WHERE id = ?", (order["id"],)).fetchone()
     db.close()
 
+    # row[0] is the total column
     assert row[0] == order["total"]

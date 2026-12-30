@@ -1,13 +1,14 @@
-# API and SQL tests with Python
+# Order API tests
 
-Work in progress. I'm testing a small order API and checking its database with SQL. The API was made for practice and has bugs in it on purpose.
+I'm testing a small order API and checking its database with SQL. The API was made for practice and has bugs in it on purpose. The ones I found by hand are in [notes.md](notes.md). Automated tests come next.
 
 ## Start the API
 
 Requires Python 3.12 or newer, nothing to install.
 
 ```bash
-cd api-sql-python
+git clone https://github.com/SnnY-cyber/order-api-tests.git
+cd order-api-tests
 python app.py --reset
 ```
 
